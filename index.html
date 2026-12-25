@@ -1,0 +1,656 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabriela ❤️ Meu Amor</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:#fff;
+ text-align:center;
+ background:linear-gradient(160deg,#160b28,#5b102d,#102b29);
+ overflow-x:hidden;
+}
+header{padding:45px 18px 25px}
+h1{
+ font-size:38px;
+ color:#ffdca1;
+ text-shadow:0 0 20px #ff547e;
+}
+h2{color:#ffd8a6}
+p{line-height:1.9}
+.hero{
+ padding:25px 18px 35px;
+ background:linear-gradient(135deg,#701d3b99,#142d3999);
+}
+.subtitle{font-size:18px;color:#ffe6e8}
+.card{
+ margin:18px auto;
+ padding:23px;
+ width:91%;
+ max-width:680px;
+ border:1px solid #ffdca766;
+ border-radius:22px;
+ background:#ffffff12;
+ box-shadow:0 8px 30px #0005;
+}
+button{
+ background:linear-gradient(120deg,#e64b72,#a92351);
+ border:1px solid #ffc3ce;
+ color:white;
+ padding:13px 18px;
+ margin:7px;
+ border-radius:25px;
+ font-size:15px;
+ cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.message{
+ color:#ffe9d5;
+ font-size:18px;
+ line-height:2;
+ white-space:pre-line;
+ padding:12px;
+ animation:appear .8s;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.heart{
+ position:fixed;
+ bottom:-40px;
+ animation:floatUp linear infinite;
+ pointer-events:none;
+ z-index:5;
+}
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.animals{
+ font-size:34px;
+ letter-spacing:8px;
+ animation:bounce 2s infinite;
+}
+@keyframes bounce{
+ 50%{transform:translateY(-10px)}
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.photo{
+ min-height:145px;
+ border:2px dashed #ffdca1;
+ border-radius:15px;
+ overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#ffe1e1;
+ background:#ffffff0b;
+}
+.photo img{
+ width:100%;
+ height:100%;
+ min-height:145px;
+ object-fit:cover;
+}
+input{max-width:100%;padding:10px}
+footer{padding:35px;color:#ffd5c7}
+.small{font-size:13px;color:#f8cbd5}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="animals">🐼 ❤️ 🐱 🎄 🐱 ❤️ 🐼</div>
+<h1>Feliz Natal Gabriela ❤️</h1>
+<p class="subtitle">Uma surpresa feita com muito carinho para minha gatinha...</p>
+<p>Meu amor... este cantinho é só nosso. ❤️</p>
+<button onclick="playMusic()">🎵 Tocar nossa musiquinha</button>
+<button onclick="stopMusic()">⏸ Pausar música</button>
+</header>
+
+<section class="hero">
+<h2>Para minha princesa Gabriela</h2>
+<div class="message">
+Minha querida Gabriela...
+
+Talvez hoje estejamos separados por muitos quilômetros...
+mas existe uma coisa que a distância não consegue mudar:
+o carinho que tenho por você.
+
+Você é minha gatinha...
+minha pequena...
+minha princesa...
+minha companheira de sonhos...
+
+E hoje eu queria poder estar aí ao seu lado
+para te abraçar bem forte e desejar um Feliz Natal.
+</div>
+</section>
+
+<div class="card">
+<h2>🎁 Uma pequena surpresa para você</h2>
+<p>Gabriela... toque nos presentes abaixo.
+Cada um guarda uma mensagem do meu coração.</p>
+
+<div id="result" class="message">
+Escolha um presente minha gatinha... ❤️
+</div>
+
+<button onclick="show(0)">🎁 Um carinho</button>
+<button onclick="show(1)">💌 Uma declaração</button>
+<button onclick="show(2)">🌹 Uma poesia</button>
+<button onclick="show(3)">🐱 Minha gatinha</button>
+<button onclick="show(4)">❤️ Nossa história</button>
+<button onclick="show(5)">✨ Meu desejo</button>
+<button onclick="show(6)">💍 Meu sonho</button>
+<button onclick="show(7)">🌙 Boa noite</button>
+<button onclick="show(8)">🎄 Natal especial</button>
+<button onclick="show(9)">💖 Abraço apertado</button>
+<button onclick="show(10)">🌍 Nosso encontro</button>
+<button onclick="show(11)">🥰 Por que você é especial</button>
+<button onclick="show(12)">💝 Um último segredo</button>
+</div>
+
+<div class="card">
+<h2>📸 Nossas lembranças favoritas</h2>
+<p>Quero guardar aqui algumas fotos da mulher que faz meus dias mais bonitos...</p>
+
+<div class="gallery">
+<div class="photo" id="p1">Sua foto favorita ❤️</div>
+<div class="photo" id="p2">Seu sorriso 🌹</div>
+<div class="photo" id="p3">Minha princesa ✨</div>
+<div class="photo" id="p4">Minha gatinha 🐱</div>
+</div>
+
+<p class="small">Escolha as fotos dela para colocar nesta surpresa.</p>
+<input type="file" accept="image/*" multiple onchange="loadPhotos(event)">
+<p class="small">Você pode selecionar até 4 fotos.</p>
+</div>
+
+<div class="card">
+<h2>🐼 Um abraço dos nossos bichinhos</h2>
+<div class="animals">🐼 🐱 🐼 🐱 🐼</div>
+<p>O panda trouxe um abraço...</p>
+<p>O gatinho trouxe um beijo...</p>
+<p>E eu trouxe todo o carinho que tenho por você!</p>
+<button onclick="animal()">🐱 Receber carinho</button>
+<div id="animalText" class="message"></div>
+</div>
+
+<div class="card">
+<h2>🌹 Poesias para minha Gabriela</h2>
+<p id="poem" class="message">
+Se o céu tivesse uma estrela para cada pensamento meu...
+a noite inteira seria iluminada pelo seu nome.
+</p>
+<button onclick="nextPoem()">🌹 Ler outra poesia</button>
+</div>
+
+<div class="card">
+<h2>🎄 Meu desejo para o seu Natal</h2>
+<div class="message">
+Minha linda Gabriela...
+
+Que Deus ilumine seus caminhos...
+que nunca falte saúde em sua vida...
+que seus sonhos encontrem caminhos para se realizar...
+
+Que você tenha motivos para sorrir todos os dias...
+que receba todo o amor e carinho que merece...
+
+E que a vida lhe entregue cada uma das coisas
+que seu coração deseja.
+
+Feliz Natal minha princesa!
+</div>
+</div>
+
+<div class="card">
+<h2>🌎 Um sonho chamado Brasil</h2>
+<div class="message">
+Sabe minha gatinha...
+
+Às vezes imagino como seria estar pertinho de você no Brasil.
+
+Imagino nós dois caminhando de mãos dadas...
+sem pressa...
+conversando sobre a vida e rindo de coisas bobas.
+
+Quero conhecer lugares lindos do seu país
+e principalmente conhecer esses lugares ao seu lado.
+</div>
+</div>
+
+<div class="card">
+<h2>🏖️ Lugares onde quero criar lembranças com você</h2>
+
+<div class="message">
+❤️ Rio de Janeiro
+
+Imagino nós dois caminhando por Copacabana...
+sentindo a brisa do mar...
+tirando fotos juntos e admirando o pôr do sol.
+
+🌅 Armação dos Búzios
+
+Quero passear pelas ruas charmosas...
+conhecer as praias...
+e jantar pertinho do mar com você.
+
+💙 Fernando de Noronha
+
+Imagino as águas cristalinas...
+as paisagens maravilhosas...
+e nós dois guardando fotografias inesquecíveis.
+
+🌴 Florianópolis
+
+Quero conhecer suas praias...
+caminhar pela areia...
+e aproveitar uma tarde tranquila ao seu lado.
+
+🌊 Salvador
+
+Quero conhecer a cultura...
+as ruas históricas...
+e experimentar comidas deliciosas com você.
+
+🌺 Gramado
+
+Imagino um passeio romântico...
+as luzes...
+o friozinho...
+e você segurando minha mão enquanto caminhamos.
+
+❤️ São Paulo
+
+Quero conhecer a cidade com você...
+passear...
+conversar...
+e descobrir nossos lugares favoritos.
+</div>
+</div>
+
+<div class="card">
+<h2>🤍 Uma cena que imagino</h2>
+<div class="message">
+Minha Gabriela...
+
+Imagino uma tarde tranquila...
+estamos caminhando juntos por uma rua bonita.
+
+Você está falando alguma coisa
+e eu estou prestando atenção em cada palavra.
+
+De repente o vento começa a brincar com seus cabelos...
+algumas mechas cobrem seu rosto...
+
+Eu sorrio...
+afasto delicadamente seus cabelos com os dedos
+e coloco uma mecha atrás da sua orelha.
+
+Olho nos seus olhos...
+vejo aquele sorriso lindo...
+e dou um beijo carinhoso na sua bochecha.
+
+Depois seguramos as mãos
+e continuamos nosso passeio.
+
+Não preciso de um dia perfeito...
+só quero viver momentos simples e verdadeiros com você.
+</div>
+</div>
+
+<div class="card">
+<h2>🎄 Nosso próximo Natal</h2>
+<div class="message">
+Meu amor...
+
+Hoje estamos em dois países diferentes...
+você no Brasil e eu na Índia.
+
+Às vezes fico pensando como seria poder trocar presentes...
+te dar um abraço...
+e passar este dia juntinho de você.
+
+Estou tentando preparar algo especial
+porque mesmo de longe quero fazer seu coração sorrir.
+
+Tenho um sonho...
+se Deus quiser e as circunstâncias permitirem
+talvez no próximo Natal possamos estar pertinho um do outro.
+
+Existe também a possibilidade de uma transferência futura
+para trabalhar na Embaixada da Índia no Brasil.
+Ainda não sei o que o futuro reserva...
+mas gosto de imaginar esse encontro.
+
+E se esse sonho acontecer...
+quero que nosso próximo Natal seja cheio de abraços
+risadas...
+fotografias...
+e lembranças lindas.
+</div>
+</div>
+
+<div class="card">
+<h2>💌 Uma verdade sobre você</h2>
+<div class="message">
+Gabriela...
+
+Você não precisa fazer nada extraordinário
+para ser importante.
+
+Seu jeito...
+sua voz...
+seu sorriso...
+suas pequenas manias...
+e até nossas conversas simples...
+
+Tudo isso tem um lugar especial nas minhas lembranças.
+
+Não sei exatamente o que o futuro reserva para nós...
+mas sei que quero tratar você com carinho
+respeito...
+honestidade...
+e muita consideração.
+
+Quero ver você feliz...
+e nunca quero que perca esse sorriso lindo.
+</div>
+</div>
+
+<div class="card">
+<h2>🐱 Para minha pequena gatinha</h2>
+<div class="animals">🐱 💗 🐱 💗 🐱</div>
+<div class="message">
+Minha gatinha...
+Minha cutie pie...
+Minha sweetheart...
+Minha princesa...
+Minha menina linda...
+
+Se eu pudesse agora...
+te daria um abraço tão apertado
+que você entenderia sem nenhuma palavra
+o quanto é especial para mim.
+
+Um beijo na sua testa...
+um beijo na sua bochecha...
+e um sorriso só para você.
+</div>
+</div>
+
+<div class="card">
+<h2>✨ Antes de você ir...</h2>
+<div class="message">
+Obrigado por fazer parte dos meus dias Gabriela.
+
+Desculpe se às vezes a distância
+e a correria da vida não me permitem estar tão presente quanto gostaria.
+
+Quero continuar criando boas lembranças com você...
+um dia de cada vez.
+
+Feliz Natal minha vida!
+
+Com muito carinho...
+do seu menino que está longe
+mas que gostaria muito de te dar um abraço hoje.
+
+❤️ Te adoro minha Gabriela ❤️
+</div>
+</div>
+
+<footer>
+<div class="animals">🐼 🎄 🐱 ❤️ 🐱 🎄 🐼</div>
+<h2>Feito com carinho para Gabriela</h2>
+<p>Do outro lado do mundo... com muito amor. ❤️</p>
+<p>India 🇮🇳 ❤️ Brasil 🇧🇷</p>
+<p class="small">Um Natal... duas distâncias... um carinho especial.</p>
+</footer>
+
+<script>
+const messages=[
+`Minha gatinha Gabriela...
+Queria poder cuidar de você de pertinho...
+perguntar se já comeu...
+se está descansando...
+se seu dia foi bom...
+e te lembrar todos os dias de que você merece muito carinho.
+Você é minha princesa! ❤️`,
+
+`Meu amor...
+Não é a distância que define o valor de alguém na nossa vida.
+É o carinho que sentimos...
+a vontade de compartilhar momentos...
+e a felicidade de ver a outra pessoa sorrindo.
+Você é muito especial para mim Gabriela.`,
+
+`Se eu pudesse escrever seu nome no céu...
+pediria às estrelas que nunca deixassem de brilhar.
+Se pudesse guardar uma flor...
+escolheria aquela que mais combina com seu sorriso.
+E se pudesse escolher um momento...
+escolheria estar ao seu lado agora.`,
+
+`Miau miau... 🐱
+Atenção Gabriela!
+Sua gatinha recebeu uma missão:
+distribuir abraços...
+roubar sorrisos...
+e dar muitos beijinhos nessa princesa!
+Assinado: seu gatinho apaixonado. ❤️`,
+
+`Minha linda...
+Cada conversa nossa é uma pequena lembrança.
+Cada risada é um momento que gostaria de guardar.
+E cada palavra carinhosa faz a distância parecer um pouquinho menor.
+Quero que nossa história seja construída com sinceridade e respeito.`,
+
+`Meu desejo é simples...
+Que você tenha saúde...
+paz...
+prosperidade...
+amor...
+e coragem para realizar todos os seus sonhos.
+Que a vida seja generosa com você minha princesa.`,
+
+`Não quero prometer um futuro que ainda não conheço...
+quero construir algo bonito no presente.
+Quero que exista confiança...
+respeito...
+companheirismo...
+e vontade de caminhar juntos.
+Se a vida nos permitir...
+quero muitos Natais ao seu lado.`,
+
+`Boa noite minha pequena...
+Que seus sonhos sejam leves...
+que seu coração fique em paz...
+e que amanhã você acorde com um sorriso lindo.
+Um beijo na testa e um abraço bem apertado.
+Durma bem meu amor.`,
+
+`Feliz Natal minha princesa!
+Que esta data traga luz para sua casa...
+alegria para sua família...
+e felicidade para seu coração.
+Mesmo longe estou desejando o melhor para você Gabriela.`,
+
+`Imagine que estou aí agora...
+abrindo meus braços...
+te puxando para um abraço carinhoso...
+e dizendo baixinho:
+Você é muito especial para mim minha gatinha. ❤️`,
+
+`Quero conhecer o Brasil através dos seus olhos...
+quero descobrir suas praias favoritas...
+suas comidas preferidas...
+seus lugares especiais...
+e ouvir você me contando as histórias de cada lugar.
+Quero conhecer seu mundo com calma e carinho.`,
+
+`Sabe o que torna você especial?
+Não é apenas sua beleza...
+é seu sorriso...
+seu jeito...
+sua personalidade...
+e a maneira como uma pessoa pode se tornar importante através de pequenos momentos.
+Nunca deixe de sorrir Gabriela.`,
+
+`Meu último segredo...
+Se hoje eu pudesse escolher um presente de Natal...
+não escolheria algo caro.
+Escolheria alguns minutos ao seu lado...
+um abraço sincero...
+e a oportunidade de olhar nos seus olhos e dizer:
+Feliz Natal minha vida. ❤️`
+];
+
+function show(i){
+ document.getElementById("result").innerText=messages[i];
+}
+
+const poems=[
+`Você é como a lua em uma noite tranquila...
+Não precisa dizer nada para iluminar meus pensamentos.
+E mesmo quando está longe...
+seu brilho permanece aqui. ❤️`,
+
+`Entre tantos caminhos do mundo...
+meu pensamento encontra você.
+Entre tantas vozes...
+gosto de ouvir a sua.
+E entre tantos sorrisos...
+existe um que sempre quero ver:
+o seu Gabriela. 🌹`,
+
+`O vento pode atravessar oceanos...
+as ondas podem separar continentes...
+mas uma lembrança bonita não conhece fronteiras.
+E hoje meu coração manda um abraço
+diretamente para o Brasil. ❤️`,
+
+`Não quero ser apenas uma mensagem na sua tela...
+quero ser alguém que respeita seus dias difíceis...
+celebra suas conquistas...
+e faz você sorrir nos dias comuns.
+Porque o carinho verdadeiro mora nas pequenas coisas.`,
+
+`Se o tempo pudesse guardar flores...
+eu guardaria uma para cada sorriso seu.
+Se o céu pudesse guardar desejos...
+escreveria seu nome em cada estrela.
+E se a distância pudesse ouvir...
+saberia quantas vezes desejo estar perto de você.`
+];
+
+let pi=0;
+function nextPoem(){
+ pi=(pi+1)%poems.length;
+ document.getElementById("poem").innerText=poems[pi];
+}
+
+const animalMessages=[
+"🐱 Miau! Um beijinho para minha princesa Gabriela!",
+"🐼 O panda está te mandando um abraço bem fofinho!",
+"🐱 Sua gatinha quer saber se você já sorriu hoje!",
+"🐼 Um abraço gigante para a mulher mais especial deste cantinho!",
+"🐱 Missão do dia: sorrir e receber muito carinho!"
+];
+let ai=0;
+function animal(){
+ document.getElementById("animalText").innerText=
+ animalMessages[ai%animalMessages.length];
+ ai++;
+}
+
+function loadPhotos(event){
+ const files=Array.from(event.target.files).slice(0,4);
+ files.forEach((file,i)=>{
+  const reader=new FileReader();
+  reader.onload=e=>{
+   const box=document.getElementById("p"+(i+1));
+   box.innerHTML="";
+   const img=document.createElement("img");
+   img.src=e.target.result;
+   img.alt="Foto especial da Gabriela";
+   box.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+ });
+}
+
+// Floating hearts and Christmas snow
+function createFloat(){
+ const el=document.createElement("div");
+ el.className="heart";
+ const symbols=["❤️","💗","✨","❄️","🐱","🎄","💝"];
+ el.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+ el.style.left=Math.random()*100+"vw";
+ el.style.fontSize=(15+Math.random()*22)+"px";
+ el.style.animationDuration=(5+Math.random()*7)+"s";
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),12000);
+}
+setInterval(createFloat,650);
+
+// Original Christmas bell melody
+let audioCtx=null;
+let musicTimer=null;
+let noteIndex=0;
+
+const melody=[
+[523,0.25],[659,0.25],[784,0.35],[659,0.25],
+[587,0.25],[698,0.25],[880,0.4],[784,0.4],
+[659,0.25],[784,0.25],[988,0.4],[880,0.4],
+[784,0.3],[659,0.3],[587,0.3],[523,0.6]
+];
+
+function playNote(freq,duration){
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ osc.type="sine";
+ osc.frequency.value=freq;
+ gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(0.12,audioCtx.currentTime+0.03);
+ gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+duration);
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start();
+ osc.stop(audioCtx.currentTime+duration+0.05);
+}
+
+function playMusic(){
+ if(musicTimer)return;
+ audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+ audioCtx.resume();
+ musicTimer=setInterval(()=>{
+  const n=melody[noteIndex%melody.length];
+  playNote(n[0],n[1]);
+  noteIndex++;
+ },420);
+}
+
+function stopMusic(){
+ if(musicTimer){
+  clearInterval(musicTimer);
+  musicTimer=null;
+ }
+}
+</script>
+</body>
+</html>
